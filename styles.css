@@ -1392,6 +1392,14 @@ dd a[href^="mailto:"]{display:inline-block;padding:12px 0;margin:-12px 0}
   .ab-pillars li{grid-template-columns:auto 1fr;align-items:center;padding:14px 16px}
   .ab-pillars .mono{top:50%;transform:translateY(-50%)}
 }
+/* vídeo con locución en «Nuestro trabajo» */
+.trailer.tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#041a24;display:block}
+.trailer.tv .tr-big{z-index:2;inset:auto auto clamp(14px,2.4vw,26px) clamp(14px,2.4vw,26px);margin:0;width:auto;height:auto;padding:12px 20px 12px 14px;border-radius:999px;display:flex;align-items:center;gap:10px;background:var(--deep);color:var(--white);font:600 15px/1 var(--font-body);box-shadow:0 12px 40px #041a2459}
+.trailer.tv .tr-big .ic{width:30px;height:30px;padding:8px;margin:0;border-radius:50%;background:var(--mint);color:var(--deep)}
+.trailer.tv .tr-big small{font-size:13px;font-weight:500;color:#9fc4cb;padding-left:10px;border-left:1px solid #ffffff2e}
+@media (max-width:600px){.trailer.tv .tr-big{padding:6px 12px 6px 6px;gap:7px;font-size:12.5px}.trailer.tv .tr-big .ic{width:24px;height:24px;padding:6px}.trailer.tv .tr-big small{font-size:11.5px;padding-left:7px}}
+.trailer.tv .tr-big:hover{background:#062330}
+.trailer.tv.playing .tr-big{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal,.js .reveal,.exp-card{opacity:1;transform:none}

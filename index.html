@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=115">
+<link rel="stylesheet" href="styles.css?v=117">
 </head>
 <body>
 <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
@@ -325,22 +325,15 @@
   <div class="container">
     <div class="show-head">
       <div class="section-label" data-i18n="tb.label">Nuestro trabajo</div>
-      <h2 data-i18n="tb.h2">Lo que producimos, <span>en 30 segundos.</span></h2>
+      <h2 data-i18n="tb.h2">Lo que producimos, <span>en 40 segundos.</span></h2>
       <p class="section-intro" data-i18n="tb.intro">Pantallas reales de cursos y píldoras que ya forman a equipos: vídeo, animación, interacción y evaluación.</p>
     </div>
-    <!-- Tráiler: 30 s con pantallas reales de proyectos (montado a partir de los tráilers de WE Technologies, sin logos de clientes).
-         Los títulos de cada bloque salen del texto de la página, así sirve el mismo vídeo en los tres idiomas -->
-    <!-- Tráiler animado (HTML/CSS): el reloj es la música; los textos salen en el idioma de la web -->
-    <div class="trailer tl" id="trailer" role="region" aria-label="Tráiler de Technologidd: nuestro trabajo en 30 segundos" data-i18n-aria="tr.aria">
-      <div class="tl-stage" aria-hidden="true"></div>
-      <audio src="assets/trailer-musica.mp3" preload="none"></audio>
-      <button type="button" class="tr-big" aria-label="Reproducir el tráiler" data-i18n-aria="tr.play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
-      <div class="tr-ctrl">
-        <button type="button" class="tr-btn tr-toggle" aria-label="Reproducir o pausar" data-i18n-aria="tr.toggle"><svg class="ic i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
-        <div class="tr-track" role="slider" tabindex="0" aria-label="Avanzar o retroceder el tráiler" data-i18n-aria="tr.seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-        <span class="tr-time mono">0:00 / 0:30</span>
-        <button type="button" class="tr-btn tr-snd" aria-label="Activar o silenciar el sonido" data-i18n-aria="tr.snd"><svg class="ic i-mute" aria-hidden="true"><use href="#i-mute"/></svg><svg class="ic i-sound" aria-hidden="true"><use href="#i-sound"/></svg><span data-i18n="tr.sound">Activar sonido</span></button>
-      </div>
+    <!-- Vídeo de Technologidd (40 s, con locución y música). Versión web 1080p; el original 4K está en Descargas -->
+    <div class="trailer tv" id="trailer">
+      <video preload="metadata" playsinline poster="assets/technologidd-video-portada.webp" aria-label="Vídeo de Technologidd: nuestro trabajo en 40 segundos" data-i18n-aria="tr.aria">
+        <source src="assets/technologidd-video.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="tr-big" aria-label="Reproducir el vídeo" data-i18n-aria="tr.play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="tr.watch">Ver el vídeo</span><small>0:40</small></button>
     </div>
   </div>
 </section>
@@ -446,7 +439,7 @@
       <!-- Consentimiento obligatorio (RGPD). Enlaces a las políticas de IDD Consultoría: revisar con el responsable legal -->
       <label class="consent"><input type="checkbox" name="privacidad" id="f-priv" required><span data-i18n="ct.f.consent">He leído y acepto la <a href="https://www.iddconsultoria.com/policies/privacy-policy" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
       <button class="btn" type="submit"><span data-i18n="ct.f.send">Pide una propuesta</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <p class="form-note" id="formNote" data-i18n="ct.f.note">Al enviar, se abrirá tu correo con el mensaje ya preparado.</p>
+      <p class="form-note" id="formNote" data-i18n="ct.f.note">Tu solicitud llega directamente a nuestro equipo.</p>
       <details class="gdpr">
         <summary data-i18n="ct.gdpr.t">Información básica sobre protección de datos</summary>
         <dl>
@@ -498,9 +491,8 @@
 
 <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=115"></script>
-<script src="main.js?v=115"></script>
-<script src="trailer.js?v=115"></script>
-<script src="robots.js?v=115"></script>
+<script src="i18n.js?v=117"></script>
+<script src="main.js?v=117"></script>
+<script src="robots.js?v=117"></script>
 </body>
 </html>

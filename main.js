@@ -173,10 +173,31 @@
     if (box) box.checked = true;
   });
 
-  /* Contact form → mailto */
+  /* Formulario de contacto → formulario de contacto de la tienda Shopify de IDD Consultoría (como en Diversidd):
+     Shopify reenvía cada solicitud al correo de soporte de IDD; el campo «Origen» indica que viene de Technologidd */
+  const SHOPIFY_CONTACT = 'https://www.iddconsultoria.com/contact';
+  let sending = false;
+  const sendToShopify = fields => new Promise(resolve => {
+    try {
+      if (!navigator.onLine) return resolve(false);
+      const old = document.getElementById('tgd-shopify-contacto'); if (old) old.remove();
+      const fr = document.createElement('iframe');
+      fr.id = fr.name = 'tgd-shopify-contacto'; fr.title = ''; fr.tabIndex = -1; fr.setAttribute('aria-hidden', 'true');
+      fr.style.cssText = 'position:absolute;width:1px;height:1px;border:0;left:-9999px';
+      let done = false; const fin = v => { if (!done) { done = true; clearTimeout(tm); resolve(v); } };
+      const tm = setTimeout(() => fin(false), 20000);
+      document.body.append(fr);
+      fr.addEventListener('load', () => fin(true));
+      const sf = document.createElement('form');
+      sf.method = 'POST'; sf.target = fr.name; sf.action = SHOPIFY_CONTACT; sf.acceptCharset = 'UTF-8'; sf.style.display = 'none';
+      Object.entries(fields).forEach(([n, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; sf.append(i); });
+      document.body.append(sf); sf.submit(); setTimeout(() => sf.remove(), 5000);
+    } catch (err) { resolve(false); }
+  });
   $('#f-priv').addEventListener('change', e => { if (e.target.checked) $('.consent').classList.remove('error'); });
-  $('#contactForm').addEventListener('submit', e => {
+  $('#contactForm').addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;
     const f = e.target, note = $('#formNote');
     if (!f.nombre.value.trim() || !f.email.checkValidity() || !f.email.value) {
       note.textContent = T('form.err');
@@ -193,12 +214,34 @@
       return;
     }
     consent.classList.remove('error');
+    const nodo = (key, pre) => { try { const v = localStorage.getItem(key); return v ? T(pre + v) : '—'; } catch (err) { return '—'; } };
     const intereses = $('input[name=interes]:checked', f).map(i => i.value).join(', ') || '—';
-    const body = `Nombre: ${f.nombre.value}\nOrganización: ${f.organizacion.value || '—'}\nEmail: ${f.email.value}\nTeléfono: ${f.telefono.value || '—'}\nMe interesa: ${intereses}\nMaterial de partida: ${f.material.value || '—'}\nDirigido a: ${f.audiencia.value || '—'}\nPlazo previsto: ${f.plazo.value || '—'}\nIdioma: ${window.TGD ? TGD.lang.toUpperCase() : 'ES'}\nPunto de partida (elegido con Nodo): ${(() => { try { const v = localStorage.getItem('tgd-start'); return v ? T('nodo.opt.' + v) : '—'; } catch (e) { return '—'; } })()}\nObjetivo (elegido con Nodo): ${(() => { try { const v = localStorage.getItem('tgd-goal'); return v ? T('nodo.goal.' + v) : '—'; } catch (e) { return '—'; } })()}\nDónde lo verá el equipo: ${(() => { try { const v = localStorage.getItem('tgd-where'); return v ? T('nodo.where.' + v) : '—'; } catch (e) { return '—'; } })()}\nAcepta la política de privacidad: sí\n\nQué necesitan conseguir:\n${f.mensaje.value}`;
-    location.href = `mailto:info@wetechnologies.es?subject=${encodeURIComponent(T('form.subject'))}&body=${encodeURIComponent(body)}`;
-    document.dispatchEvent(new CustomEvent('tgd:sent'));
-    note.style.color = '';
-    note.textContent = T('form.opening');
+    const datos = [
+      ['Me interesa', intereses], ['Material de partida', f.material.value || '—'], ['Dirigido a', f.audiencia.value || '—'],
+      ['Plazo previsto', f.plazo.value || '—'], ['Idioma de la web', window.TGD ? TGD.lang.toUpperCase() : 'ES'],
+      ['Punto de partida (elegido con Nodo)', nodo('tgd-start', 'nodo.opt.')], ['Objetivo (elegido con Nodo)', nodo('tgd-goal', 'nodo.goal.')],
+      ['Dónde lo verá el equipo (elegido con Nodo)', nodo('tgd-where', 'nodo.where.')], ['Acepta la política de privacidad', 'sí']
+    ];
+    const body = 'SOLICITUD DE TECHNOLOGIDD · web de Technologidd\n' + T('form.subject') + '\n\n' +
+      datos.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nQué necesitan conseguir:\n' + (f.mensaje.value.trim() || '—');
+    const btn = $('button[type=submit]', f);
+    sending = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    note.style.color = ''; note.textContent = T('form.sending');
+    const ok = await sendToShopify({
+      form_type: 'contact', utf8: '✓',
+      'contact[name]': f.nombre.value.trim(), 'contact[email]': f.email.value.trim(),
+      'contact[telefono]': f.telefono.value.trim(), 'contact[empresa]': f.organizacion.value.trim(),
+      'contact[motivo]': 'Technologidd · formación digital', 'contact[Origen]': 'Web Technologidd',
+      'contact[body]': body
+    });
+    sending = false; btn.disabled = false; btn.removeAttribute('aria-busy');
+    if (ok) {
+      document.dispatchEvent(new CustomEvent('tgd:sent'));
+      note.style.color = ''; note.textContent = T('form.sent');
+      f.reset();
+    } else {
+      note.style.color = '#ffb3b3'; note.textContent = T('form.fail');
+    }
   });
 
   /* Hero network canvas — echo of the isotipo */
@@ -277,4 +320,19 @@
     });
     ul.classList.add('loop');
   });
+})();
+
+/* Vídeo de «Nuestro trabajo»: portada con botón propio; al reproducir aparecen los controles del navegador */
+(() => {
+  const box = document.getElementById('trailer');
+  const v = box && box.querySelector('video');
+  if (!v) return;
+  const big = box.querySelector('.tr-big');
+  const play = () => { v.controls = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  big.addEventListener('click', play);
+  v.addEventListener('play', () => box.classList.add('playing'));
+  v.addEventListener('pause', () => { if (!v.seeking) box.classList.remove('playing'); });
+  v.addEventListener('ended', () => { box.classList.remove('playing'); v.controls = false; v.currentTime = 0; });
+  // Nodo (visita guiada) lo pone en marcha con esto
+  window.TGD_TRAILER = { play };
 })();
