@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Al publicar con el dominio definitivo, añadir:
-# Sitemap: https://DOMINIO/sitemap.xml
+Sitemap: https://technologidd.com/sitemap.xml
