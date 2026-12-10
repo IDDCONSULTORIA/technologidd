@@ -194,6 +194,28 @@
       document.body.append(sf); sf.submit(); setTimeout(() => sf.remove(), 5000);
     } catch (err) { resolve(false); }
   });
+  /* Antispam: campo trampa + tiempo mínimo de 3 s desde la primera interacción con el formulario.
+     Si parece un bot, se cancela el envío (en fase de captura, antes del envío a Shopify) y se muestra
+     el mensaje normal de gracias, sin enviar nada. Si faltan datos obligatorios, se deja pasar para que
+     el envío normal muestre el error a la persona. */
+  (() => {
+    const form = $('#contactForm'), hp = $('#f-ref');
+    if (!form || !hp) return;
+    let t0 = 0;
+    const touch = () => { if (!t0) t0 = Date.now(); };
+    form.addEventListener('focusin', touch);
+    form.addEventListener('pointerdown', touch);
+    form.addEventListener('submit', e => {
+      const complete = form.nombre.value.trim() && form.email.value && form.email.checkValidity() && form.privacidad.checked;
+      const bot = hp.value.trim() !== '' || !t0 || Date.now() - t0 < 3000;
+      if (!bot || (!complete && !hp.value.trim())) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const note = $('#formNote');
+      note.style.color = ''; note.textContent = T('form.sent');
+      form.reset(); t0 = 0;
+    }, true);
+    form.addEventListener('reset', () => { t0 = 0; });
+  })();
   $('#f-priv').addEventListener('change', e => { if (e.target.checked) $('.consent').classList.remove('error'); });
   $('#contactForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -215,7 +237,7 @@
     }
     consent.classList.remove('error');
     const nodo = (key, pre) => { try { const v = localStorage.getItem(key); return v ? T(pre + v) : '—'; } catch (err) { return '—'; } };
-    const intereses = $('input[name=interes]:checked', f).map(i => i.value).join(', ') || '—';
+    const intereses = $$('input[name=interes]:checked', f).map(i => i.value).join(', ') || '—';
     const datos = [
       ['Me interesa', intereses], ['Material de partida', f.material.value || '—'], ['Dirigido a', f.audiencia.value || '—'],
       ['Plazo previsto', f.plazo.value || '—'], ['Idioma de la web', window.TGD ? TGD.lang.toUpperCase() : 'ES'],

@@ -283,6 +283,8 @@ window.TGD = (() => {
       'ct.f.src': 'Com ens has conegut?', 'ct.f.src0': 'Selecciona una opció', 'ct.f.src4': 'Contactes',
       'ct.f.msg': 'Què necessiteu aconseguir?', 'ct.f.send': 'Demana una proposta',
       'ct.f.note': 'La teva sol·licitud arriba directament al nostre equip.',
+      'ct.f.scope': 'Fes servir aquest formulari per consultar-nos sobre formació digital: digitalització de continguts, protocols, píndoles, cursos, vídeos formatius, recursos interactius o campus. Les consultes sobre altres assumptes, així com les propostes comercials, de publicitat o de col·laboració, no rebran resposta.',
+      'ct.f.msg.ph': 'Ex.: Tenim un manual de 80 pàgines i el volem convertir en un curs breu per al nostre equip.',
       'ft.tag': 'Transformem el coneixement de la teva organització en continguts digitals que ajuden a aprendre. Part del grup IDD.',
       'ft.svc': 'El web', 'ft.s1': 'Vídeos formatius', 'ft.s2': 'Campus i plataformes', 'ft.s3': 'Preguntes freqüents',
       'ft.ct': 'Contacte', 'ft.bottom': 'Formació que connecta · Grup IDD',
@@ -507,6 +509,8 @@ window.TGD = (() => {
       'ct.f.src': 'How did you hear about us?', 'ct.f.src0': 'Choose an option', 'ct.f.src4': 'Contacts',
       'ct.f.msg': 'What do you need to achieve?', 'ct.f.send': 'Ask for a proposal',
       'ct.f.note': 'Your request goes straight to our team.',
+      'ct.f.scope': 'Use this form to ask us about digital training: content digitisation, protocols, microlearning, courses, training videos, interactive resources or campus. Enquiries about other matters, as well as sales, advertising or partnership proposals, will not receive a reply.',
+      'ct.f.msg.ph': 'E.g. We have an 80-page manual and want to turn it into a short course for our team.',
       'ft.tag': 'We turn your organisation’s knowledge into digital content that helps people learn. Part of the IDD group.',
       'ft.svc': 'The site', 'ft.s1': 'Training videos', 'ft.s2': 'Campuses and platforms', 'ft.s3': 'FAQ',
       'ft.ct': 'Contact', 'ft.bottom': 'Learning that connects · IDD group',
@@ -538,6 +542,7 @@ window.TGD = (() => {
   // El español sale del HTML tal cual está escrito
   $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (!(k in es)) es[k] = el.innerHTML; });
   $$('[data-i18n-aria]').forEach(el => { const k = el.dataset.i18nAria; if (!(k in es)) es[k] = el.getAttribute('aria-label'); });
+  $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (!(k in es)) es[k] = el.getAttribute('placeholder'); });
   $$('[data-i18n-words]').forEach(el => { es[el.dataset.i18nWords] = [...el.querySelectorAll('.word > span')].map(s => s.innerHTML).join('|'); });
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) es['meta.desc'] = metaDesc.content;
@@ -558,6 +563,7 @@ window.TGD = (() => {
     if (!first || lang !== 'es') {
       $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
       $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+      $$('[data-i18n-ph]').forEach(el => el.setAttribute('placeholder', t(el.dataset.i18nPh)));
       $$('[data-i18n-words]').forEach(el => {
         el.innerHTML = t(el.dataset.i18nWords).split('|').map(p => `<span class="word"><span>${p}</span></span>`).join(' ');
       });
