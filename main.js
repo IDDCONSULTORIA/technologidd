@@ -194,7 +194,7 @@
       document.body.append(sf); sf.submit(); setTimeout(() => sf.remove(), 5000);
     } catch (err) { resolve(false); }
   });
-  /* Antispam: campo trampa + tiempo mínimo de 3 s desde la primera interacción con el formulario.
+  /* Antispam: campo trampa + tiempo mínimo de 5 s desde la primera interacción con el formulario.
      Si parece un bot, se cancela el envío (en fase de captura, antes del envío a Shopify) y se muestra
      el mensaje normal de gracias, sin enviar nada. Si faltan datos obligatorios, se deja pasar para que
      el envío normal muestre el error a la persona. */
@@ -207,7 +207,7 @@
     form.addEventListener('pointerdown', touch);
     form.addEventListener('submit', e => {
       const complete = form.nombre.value.trim() && form.email.value && form.email.checkValidity() && form.privacidad.checked;
-      const bot = hp.value.trim() !== '' || !t0 || Date.now() - t0 < 3000;
+      const bot = hp.value.trim() !== '' || !t0 || Date.now() - t0 < 5000;
       if (!bot || (!complete && !hp.value.trim())) return;
       e.preventDefault(); e.stopImmediatePropagation();
       const note = $('#formNote');
